@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0a0f0d" />
+  <title>Fast Keno · StarCoins</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <button class="icon-btn" id="btn-close" aria-label="Close">✕</button>
+    <h1 class="title">Fast Keno</h1>
+    <div class="header-right">
+      <button class="icon-btn" id="btn-toggle" aria-label="Toggle">▾</button>
+      <button class="icon-btn" id="btn-menu" aria-label="Menu">⋮</button>
+    </div>
+  </header>
+
+  <section class="topbar">
+    <div class="logo">
+      <span class="bolt">⚡</span>
+      <span class="brand">FAST<br/><b>KENO</b></span>
+    </div>
+    <div class="balance">
+      <span class="bal-amount" id="bal-amount">0</span>
+      <span class="bal-suffix">ETB</span>
+    </div>
+    <div class="topbar-right">
+      <div class="user-id">
+        <span>ID: <b id="user-id">—</b></span>
+        <span class="check">✓</span>
+      </div>
+      <button class="hamburger" id="btn-hamburger" aria-label="Menu">≡</button>
+    </div>
+  </section>
+
+  <section class="draw-banner">
+    <div class="draw-id">
+      <span class="dim">DRAW</span>
+      <span class="num" id="draw-id">#—</span>
+    </div>
+    <div class="countdown" id="countdown">--:--</div>
+    <div class="draw-progress">
+      <div class="draw-progress-bar" id="draw-progress-bar"></div>
+    </div>
+    <div class="recent-balls" id="recent-balls"></div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="game">▶ GAME</button>
+    <button class="tab" data-tab="history">⟲ HISTORY</button>
+    <button class="tab" data-tab="results">✓ RESULTS</button>
+    <button class="tab" data-tab="stats">📊 STATS</button>
+  </nav>
+
+  <main class="content">
+    <!-- GAME TAB -->
+    <section class="tab-pane active" id="tab-game">
+      <div class="pick-banner" id="pick-banner">
+        <div class="pick-info">
+          <div class="pick-icon">🎯</div>
+          <div>
+            <div class="pick-title" id="pick-title">Choose 1 to 10 numbers</div>
+            <div class="pick-sub" id="pick-sub">From 1 to 80</div>
+          </div>
+        </div>
+        <div class="pick-help" id="pick-help">?</div>
+      </div>
+
+      <div class="payouts-strip" id="payouts-strip">
+        <div class="payouts-label">PICK 10 · Match / Pays</div>
+        <div class="payouts-grid" id="payouts-grid"></div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="bet-controls">
+        <button class="btn-step" id="bet-dec">−</button>
+        <div class="bet-display">
+          <input id="bet-input" type="number" min="1" value="2" inputmode="numeric" />
+        </div>
+        <button class="btn-step" id="bet-inc">+</button>
+        <button class="btn-x2" id="bet-x2">X2</button>
+        <button class="btn-max" id="bet-max">MAX</button>
+      </div>
+
+      <button class="btn-bet" id="btn-bet" disabled>BET</button>
+    </section>
+
+    <!-- HISTORY TAB -->
+    <section class="tab-pane" id="tab-history">
+      <div class="draw-list" id="draw-list"></div>
+    </section>
+
+    <!-- RESULTS TAB (my tickets) -->
+    <section class="tab-pane" id="tab-results">
+      <div class="results-header">
+        <span>All <b id="total-tickets">0</b></span>
+        <span>My Tickets <b id="my-tickets">0</b></span>
+        <span>My Bets <b id="my-bets">0</b></span>
+      </div>
+      <div class="ticket-list" id="ticket-list"></div>
+    </section>
+
+    <!-- STATS TAB -->
+    <section class="tab-pane" id="tab-stats">
+      <div class="leaderboard" id="leaderboard"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Result modal -->
+  <div class="modal-backdrop" id="result-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>DRAW <b id="modal-draw-id">#—</b></span>
+        <span id="modal-match-summary">—</span>
+      </div>
+      <div class="modal-balls" id="modal-balls"></div>
+      <div class="modal-picks" id="modal-picks"></div>
+      <div class="modal-payout" id="modal-payout"></div>
+      <button class="btn-bet" id="modal-close">CONTINUE</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
