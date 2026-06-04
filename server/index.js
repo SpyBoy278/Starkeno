@@ -15,6 +15,9 @@ app.use(express.urlencoded({ extended: true }));
 // API
 app.use('/api', routes);
 
+// Health check for Render
+app.get('/healthz', (_req, res) => res.json({ ok: true, ts: Date.now() }));
+
 // Static frontend
 app.use(express.static(path.join(__dirname, '..', 'public')));
 app.get('/', (_req, res) => res.sendFile(path.join(__dirname, '..', 'public', 'index.html')));
