@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: starcoin-casino
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: BOT_TOKEN
+        sync: false
+      - key: DEV_AUTH
+        value: "false"
+      - key: PUBLIC_URL
+        sync: false
+      - key: DRAW_INTERVAL_SEC
+        value: "180"
+      - key: STARTING_BALANCE
+        value: "1000"
+      - key: DAILY_BONUS
+        value: "500"
+    healthCheckPath: /api/me
